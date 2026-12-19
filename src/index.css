@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Public Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Civic Sunlight & Calm Authority Palette (WCAG AA/AAA outdoor-tested) */
+  --color-civic-950: #091724;
+  --color-civic-900: #0f2438;
+  --color-civic-800: #1b3652;
+  --color-civic-700: #2b4c6f;
+
+  /* Universal Safe / Go Primary Accent — Rescue Emerald */
+  --color-rescue-800: #064e3b;
+  --color-rescue-700: #0d7a5f;
+  --color-rescue-600: #0f9473;
+  --color-rescue-100: #e6f6f1;
+
+  /* Universal Danger / Stop — Signal Crimson */
+  --color-danger-900: #881313;
+  --color-danger-700: #c81e1e;
+  --color-danger-200: #fca5a5;
+  --color-danger-100: #fef2f2;
+
+  /* Universal Caution / Demo Notice — Daylight Amber */
+  --color-warn-900: #78350f;
+  --color-warn-700: #b45309;
+  --color-warn-300: #f59e0b;
+  --color-warn-100: #fef3c7;
+
+  /* Safe High Ground — Botanical Forest Green */
+  --color-safe-900: #14532d;
+  --color-safe-700: #15803d;
+  --color-safe-200: #86efac;
+  --color-safe-100: #ecfdf3;
+
+  /* Info / Location — Clear Cobalt */
+  --color-info-900: #1e3a8a;
+  --color-info-700: #1d4ed8;
+  --color-info-200: #bfdbfe;
+  --color-info-100: #eff6ff;
+
+  /* Calm Cool Daylight Neutrals (60% canvas / 30% structural surfaces) */
+  --color-surface: #f4f6f9;
+  --color-surface-low: #edf1f6;
+  --color-surface-mid: #e2e8f0;
+  --color-surface-card: #ffffff;
+  --color-ink: #14212e;
+  --color-ink-muted: #475569;
+  --color-border-subtle: #d5dde7;
+  --color-border-strong: #94a3b8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes location-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.location-pulse-ring {
+  animation: location-pulse 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-pulse-ring {
+    animation: none;
+    opacity: 0.35;
+  }
+}

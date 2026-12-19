@@ -1,0 +1,6 @@
+{
+  "name": "ResQ — Emergency Map",
+  "description": "Public-service emergency map showing sample shelters, road hazards, safe areas, and a schematic demo map.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

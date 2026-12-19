@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# IDE & AI Studio local files
+.idea/
+.aistudio/
+
+# Android local config, Gradle cache, and build outputs
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab
+*.keystore
+*.jks

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResQ</string>
+    <string name="map_title">ResQ Emergency Map</string>
+    <string name="demo_banner">DEMO DATA — not live emergency information</string>
+    <string name="search_placeholder">Search places or shelters</string>
+    <string name="my_location">My location</string>
+</resources>

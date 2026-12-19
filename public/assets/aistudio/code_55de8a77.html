@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SafeRoute Relief — Emergency Map</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c6cd",
+            "on-surface-variant": "#44474c",
+            "secondary": "#006876",
+            "secondary-fixed-dim": "#44d8f1",
+            "surface-container-high": "#e6e8ea",
+            "error": "#ba1a1a",
+            "outline": "#74777d",
+            "secondary-fixed": "#a1efff",
+            "tertiary-fixed-dim": "#e7bf97",
+            "tertiary": "#090300",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#004e59",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#006573",
+            "on-tertiary-fixed-variant": "#5d4123",
+            "surface-tint": "#4e6077",
+            "on-primary-fixed": "#081d30",
+            "on-primary-container": "#7587a0",
+            "on-surface": "#191c1e",
+            "surface-bright": "#f7f9fb",
+            "primary-fixed": "#d1e4ff",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-container": "#2e1901",
+            "primary-fixed-dim": "#b5c8e3",
+            "error-container": "#ffdad6",
+            "background": "#f7f9fb",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "primary-container": "#0b1f33",
+            "inverse-surface": "#2d3133",
+            "inverse-primary": "#b5c8e3",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container": "#eceef0",
+            "on-tertiary-container": "#a27f5b",
+            "secondary-container": "#58e6ff",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d8dadc",
+            "primary": "#00050e",
+            "on-secondary-fixed": "#001f25",
+            "on-primary-fixed-variant": "#36485e",
+            "surface": "#f7f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .user-pulse {
+      animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-high text-on-surface flex justify-center min-h-screen">
+<!-- Mobile-first App Frame (390x844 on mobile, responsive centered container on desktop) -->
+<div class="relative w-full max-w-[430px] md:max-w-[960px] h-screen md:h-[844px] md:my-auto bg-background flex flex-col overflow-hidden md:rounded-xl md:shadow-lg" id="app-shell">
+<!-- 1. TOP APP BAR -->
+<header class="bg-primary-container text-on-primary px-4 py-2.5 flex items-center justify-between shrink-0 z-30">
+<div class="flex items-center gap-2.5">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary-fixed text-[22px]">shield_with_heart</span>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-primary" id="header-title">Emergency map</h1>
+<span class="bg-surface-container-lowest/15 text-secondary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded">DEMO DATA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<!-- Language Toggle -->
+<button aria-label="Toggle language" class="min-h-[36px] px-2.5 py-1 rounded-full bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-on-primary font-label-md text-label-md transition-colors active:scale-95" id="lang-toggle" type="button">
+          EN / ಕನ್ನಡ
+        </button>
+<!-- Online / Offline Toggle -->
+<button aria-label="Toggle online or offline mode" class="min-h-[36px] px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1 transition-colors active:scale-95" id="network-toggle" type="button">
+<span class="material-symbols-outlined text-[16px]" id="network-icon">cloud_done</span>
+<span id="network-label">Online</span>
+</button>
+</div>
+</header>
+<!-- 2. UPDATE / OFFLINE STATUS BANNER -->
+<div class="bg-primary-container/95 text-secondary-fixed px-4 py-1.5 flex items-center gap-2 shrink-0 z-20" id="status-banner">
+<span class="material-symbols-outlined text-[16px] shrink-0" id="banner-icon">info</span>
+<p class="font-body-sm text-body-sm font-medium truncate" id="banner-text">Flood update · Updated 10:42 AM</p>
+</div>
+<!-- 3. SEARCH & FILTER CONTROLS -->
+<section class="bg-surface-container-lowest px-4 pt-3 pb-2.5 shrink-0 z-20 shadow-sm">
+<!-- Search Row -->
+<div class="flex items-center gap-2 mb-2.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full min-h-[48px] pl-10 pr-9 py-2 bg-surface-container-lowest border border-outline rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-2 focus:border-primary-container" id="search-input" placeholder="Search a place or shelter" type="text"/>
+<button aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-on-surface-variant hover:text-on-surface" id="clear-search" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<button class="min-h-[48px] px-3 py-2 bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-lg flex items-center gap-1.5 text-primary-container font-label-md text-label-md shrink-0 active:scale-95 transition-transform" id="my-location-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">my_location</span>
+<span id="my-location-label">My location</span>
+</button>
+</div>
+<!-- Filter Chips & Map|List Toggle -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+<button class="filter-chip min-h-[36px] px-3 py-1 rounded-full border border-secondary bg-secondary/10 text-primary-container font-label-md text-label-md flex items-center gap-1 shrink-0 transition-colors" data-filter="shelters" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">night_shelter</span>
+<span class="chip-text">Shelters</span>
+</button>
+<button class="filter-chip min-h-[36px] px-3 py-1 rounded-full border border-error bg-error-container/50 text-on-error-container font-label-md text-label-md flex items-center gap-1 shrink-0 transition-colors" data-filter="roads" type="button">
+<span class="material-symbols-outlined text-[16px] text-error">warning</span>
+<span class="chip-text">Road problems</span>
+</button>
+<button class="filter-chip min-h-[36px] px-3 py-1 rounded-full border border-secondary bg-secondary/10 text-primary-container font-label-md text-label-md flex items-center gap-1 shrink-0 transition-colors" data-filter="safe" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="chip-text">Safe areas</span>
+</button>
+</div>
+<!-- Map | List Segmented Toggle -->
+<div aria-label="View mode" class="flex items-center bg-surface-container p-1 rounded-lg shrink-0 border border-outline-variant" role="tablist">
+<button aria-selected="true" class="min-h-[34px] px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md transition-colors" id="toggle-map" role="tab" type="button">Map</button>
+<button aria-selected="false" class="min-h-[34px] px-3 py-1 rounded text-on-surface-variant font-label-md text-label-md transition-colors" id="toggle-list" role="tab" type="button">List</button>
+</div>
+</div>
+</section>
+<!-- 4. MAIN WORKSPACE (MAP VIEW + LIST VIEW) -->
+<main class="relative flex-1 overflow-hidden bg-surface-container-low">
+<!-- VIEW 1: INTERACTIVE EMERGENCY MAP -->
+<div class="relative w-full h-full overflow-hidden select-none cursor-grab active:cursor-grabbing" id="map-view">
+<!-- Pannable & Zoomable Map Canvas -->
+<div class="absolute inset-0 w-full h-full origin-center transition-transform duration-200 ease-out" id="map-canvas">
+<!-- Fictional Neighborhood SVG Map -->
+<svg aria-label="Neighborhood flood relief map" class="w-full h-full object-cover bg-surface-container-low" preserveaspectratio="xMidYMid slice" viewbox="0 0 800 900">
+<!-- Parks & Green Zones -->
+<rect fill="#d8efe8" height="150" rx="16" width="180" x="40" y="90"></rect>
+<rect fill="#d8efe8" height="140" rx="16" width="170" x="560" y="540"></rect>
+<!-- River / Canal -->
+<path d="M 0 680 Q 220 630 420 690 T 800 660 L 800 730 Q 420 760 220 700 T 0 750 Z" fill="#cbe7f5"></path>
+<!-- Secondary Neighborhood Streets -->
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="10">
+<path d="M 100 0 L 100 900"></path>
+<path d="M 280 0 L 280 900"></path>
+<path d="M 520 0 L 520 900"></path>
+<path d="M 680 0 L 680 900"></path>
+<path d="M 0 180 L 800 180"></path>
+<path d="M 0 360 L 800 360"></path>
+<path d="M 0 540 L 800 540"></path>
+</g>
+<!-- Major Arterial Roads -->
+<g fill="none" stroke="#e2e8f0" stroke-linecap="round" stroke-width="18">
+<path d="M 400 0 L 400 900"></path>
+<path d="M 0 450 L 800 450"></path>
+</g>
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="14">
+<path d="M 400 0 L 400 900"></path>
+<path d="M 0 450 L 800 450"></path>
+</g>
+<!-- Flooded Zone Highlight on Market Road -->
+<path d="M 290 450 L 490 450" stroke="#ffdad6" stroke-linecap="round" stroke-width="22"></path>
+<path d="M 290 450 L 490 450" stroke="#ba1a1a" stroke-dasharray="10 8" stroke-linecap="round" stroke-width="4"></path>
+<!-- Road Name Labels -->
+<text fill="#44474c" font-family="Inter, sans-serif" font-size="14" font-weight="600" x="415" y="120">North Main Rd</text>
+<text fill="#93000a" font-family="Inter, sans-serif" font-size="14" font-weight="700" x="340" y="432">Market Road (Flooded)</text>
+<text fill="#44474c" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="535" y="348">Station Rd</text>
+<text fill="#44474c" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="115" y="348">Bypass Ave</text>
+<!-- Safe Route 1 (Primary: avoids Market Road via Bypass Ave) -->
+<path class="hidden" d="M 400 560 L 400 540 L 280 540 L 280 180 L 400 180 L 400 150" fill="none" id="route-primary" stroke="#006876" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<!-- Safe Route 2 (Alternate: avoids Market Road via East Link) -->
+<path class="hidden" d="M 400 560 L 400 540 L 520 540 L 520 180 L 400 180 L 400 150" fill="none" id="route-alternate" stroke="#006876" stroke-dasharray="12 8" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+</svg>
+<!-- User Location Dot ("You are here") -->
+<div class="absolute -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center pointer-events-none" id="user-marker" style="left: 50%; top: 62%;">
+<div class="relative flex items-center justify-center">
+<span class="user-pulse absolute w-8 h-8 rounded-full bg-secondary-fixed-dim"></span>
+<span class="w-4 h-4 rounded-full bg-primary-container border-2 border-surface-container-lowest shadow-md"></span>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm shadow-sm whitespace-nowrap">You are here</span>
+</div>
+<!-- Dynamic Map Markers Container -->
+<div class="absolute inset-0 pointer-events-none" id="markers-layer"></div>
+</div>
+<!-- Zoom & Recenter Controls (Top Right of Map) -->
+<div class="absolute right-3 top-3 z-20 flex flex-col gap-2">
+<div class="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl shadow-md overflow-hidden">
+<button aria-label="Zoom in" class="w-12 h-12 flex items-center justify-center text-primary-container hover:bg-surface-container active:bg-surface-container-high border-b border-outline-variant" id="zoom-in" type="button">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</button>
+<button aria-label="Zoom out" class="w-12 h-12 flex items-center justify-center text-primary-container hover:bg-surface-container active:bg-surface-container-high" id="zoom-out" type="button">
+<span class="material-symbols-outlined text-[22px]">remove</span>
+</button>
+</div>
+<button aria-label="Recenter map" class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-md flex items-center justify-center text-secondary hover:bg-surface-container active:scale-95" id="recenter-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">center_focus_strong</span>
+</button>
+</div>
+<!-- Plain-Language Legend (Bottom Left of Map) -->
+<div class="absolute left-3 bottom-3 z-20 bg-surface-container-lowest/95 border border-outline-variant rounded-xl px-3 py-2 shadow-sm max-w-[230px]" id="map-legend">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">Map guide</p>
+<div class="grid grid-cols-1 gap-1 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary icon-filled">night_shelter</span>
+<span>Safe shelter</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-error icon-filled">flood</span>
+<span>Confirmed flooded road</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-fixed-variant icon-filled">schedule</span>
+<span>Waiting for review</span>
+</div>
+</div>
+</div>
+<!-- VIEW 2: SELECTED SHELTER & ROUTE BOTTOM PANEL -->
+<div class="hidden absolute inset-x-0 bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant rounded-t-xl shadow-lg p-4 max-h-[68%] overflow-y-auto" id="shelter-sheet">
+<!-- Sheet Header -->
+<div class="flex items-start justify-between gap-3 mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-label-md text-label-md" id="sheet-status-badge">Open</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="sheet-updated">Updated 10:35 AM</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary-container" id="sheet-title">North Relief Shelter</h2>
+</div>
+<button aria-label="Close shelter details" class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant" id="close-sheet" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Key Shelter Metrics -->
+<div class="flex items-center gap-4 py-2 px-3 bg-surface-container-low rounded-lg mb-3 font-body-md text-body-md text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-semibold" id="sheet-beds">42 beds available</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">distance</span>
+<span id="sheet-distance">1.4 km away</span>
+</div>
+</div>
+<!-- Primary CTA: View Safe Route -->
+<button class="w-full min-h-[52px] rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform" id="view-route-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">directions</span>
+<span id="view-route-text">View safe route</span>
+</button>
+<!-- Route Details Section (Shown after tapping View safe route) -->
+<div class="hidden mt-3 pt-3 border-t border-outline-variant" id="route-details">
+<!-- Plain-language Warning -->
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-error-container text-on-error-container mb-3">
+<span class="material-symbols-outlined text-[18px] text-error shrink-0">warning</span>
+<span class="font-label-md text-label-md">Avoiding flooded Market Road</span>
+</div>
+<!-- Travel Time & Distance -->
+<div class="flex items-center justify-between mb-2">
+<p class="font-headline-sm text-headline-sm text-secondary font-bold" id="route-summary">14 min · 1.8 km (Safe route)</p>
+<button class="min-h-[36px] px-3 py-1 rounded-full border border-secondary text-secondary hover:bg-secondary/10 font-label-md text-label-md active:scale-95" id="alt-route-btn" type="button">
+                Show another safe route
+              </button>
+</div>
+<!-- Brief Step-by-Step Directions -->
+<ol class="space-y-1.5 font-body-md text-body-md text-on-surface pl-1" id="route-steps">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">turn_left</span>
+<span>Head west on 4th Cross toward Bypass Ave (400 m)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">straight</span>
+<span>Turn right onto Bypass Ave, stay on high ground (1.1 km)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">flag</span>
+<span>Turn right onto North Main Rd to North Relief Shelter (300 m)</span>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- VIEW 3: READABLE LIST VIEW -->
+<div class="hidden w-full h-full overflow-y-auto p-4 space-y-3 bg-background" id="list-view">
+<div class="space-y-2.5 pb-6" id="list-items"></div>
+</div>
+</main>
+<!-- 5. SIMPLE BOTTOM NAVIGATION BAR -->
+<nav aria-label="Primary navigation" class="bg-surface-container-lowest h-20 px-2 flex items-center justify-around shrink-0 z-30 shadow-[0_-2px_10px_rgba(11,31,51,0.06)]">
+<button class="nav-btn flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 min-w-[72px] min-h-[48px] rounded-full" data-nav="home" type="button">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-md text-label-md mt-0.5">Home</span>
+</button>
+<button class="nav-btn flex flex-col items-center justify-center bg-secondary-container/25 text-primary-container px-5 py-1.5 min-w-[72px] min-h-[48px] rounded-full" data-nav="map" type="button">
+<span class="material-symbols-outlined text-[24px] icon-filled text-secondary">map</span>
+<span class="font-label-md text-label-md mt-0.5 font-bold">Map</span>
+</button>
+<button class="nav-btn flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 min-w-[72px] min-h-[48px] rounded-full" data-nav="shelters" type="button">
+<span class="material-symbols-outlined text-[24px]">night_shelter</span>
+<span class="font-label-md text-label-md mt-0.5">Shelters</span>
+</button>
+</nav>
+</div>
+<script>
+    // --- DATA & STATE ---
+    const locations = [
+      {
+        id: 'north-shelter',
+        category: 'shelters',
+        name: 'North Relief Shelter',
+        markerLabel: 'North Relief Shelter · Open (42 beds)',
+        status: 'Open',
+        bedsText: '42 beds available',
+        distance: '1.4 km away',
+        updated: 'Updated 10:35 AM',
+        icon: 'night_shelter',
+        tone: 'safe',
+        x: 50,
+        y: 17
+      },
+      {
+        id: 'east-hall',
+        category: 'shelters',
+        name: 'East Community Hall',
+        markerLabel: 'East Community Hall · Open (18 beds)',
+        status: 'Open',
+        bedsText: '18 beds available',
+        distance: '2.1 km away',
+        updated: 'Updated 10:30 AM',
+        icon: 'night_shelter',
+        tone: 'safe',
+        x: 78,
+        y: 35
+      },
+      {
+        id: 'south-school',
+        category: 'shelters',
+        name: 'South School Shelter',
+        markerLabel: 'South School Shelter · Full',
+        status: 'Full',
+        bedsText: '0 beds available',
+        distance: '1.9 km away',
+        updated: 'Updated 10:25 AM',
+        icon: 'night_shelter',
+        tone: 'neutral',
+        x: 34,
+        y: 80
+      },
+      {
+        id: 'high-ground',
+        category: 'safe',
+        name: 'High Ground Park',
+        markerLabel: 'High Ground Park · Safe area',
+        status: 'Safe area',
+        bedsText: 'Open dry ground',
+        distance: '0.9 km away',
+        updated: 'Updated 10:40 AM',
+        icon: 'verified_user',
+        tone: 'safe',
+        x: 18,
+        y: 22
+      },
+      {
+        id: 'market-road',
+        category: 'roads',
+        name: 'Market Road',
+        markerLabel: 'Market Road · Flooded',
+        status: 'Flooded',
+        bedsText: 'Road closed · Deep water',
+        distance: '0.5 km away',
+        updated: 'Confirmed 10:38 AM',
+        icon: 'flood',
+        tone: 'danger',
+        x: 49,
+        y: 50
+      },
+      {
+        id: 'station-rd',
+        category: 'roads',
+        name: 'Station Rd',
+        markerLabel: 'Station Rd · Waiting for review',
+        status: 'Waiting for review',
+        bedsText: 'User report · Water rising',
+        distance: '1.1 km away',
+        updated: 'Reported 10:41 AM',
+        icon: 'schedule',
+        tone: 'warning',
+        x: 68,
+        y: 59
+      }
+    ];
+
+    const state = {
+      isOffline: false,
+      lang: 'en',
+      view: 'map', // 'map' | 'list'
+      filters: { shelters: true, roads: true, safe: true },
+      search: '',
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      selectedId: null,
+      routeActive: false,
+      altRoute: false
+    };
+
+    // --- DOM REFERENCES ---
+    const mapCanvas = document.getElementById('map-canvas');
+    const markersLayer = document.getElementById('markers-layer');
+    const listView = document.getElementById('list-view');
+    const mapView = document.getElementById('map-view');
+    const listItems = document.getElementById('list-items');
+    const shelterSheet = document.getElementById('shelter-sheet');
+    const routePrimary = document.getElementById('route-primary');
+    const routeAlternate = document.getElementById('route-alternate');
+    const routeDetails = document.getElementById('route-details');
+
+    // --- RENDER MARKERS ---
+    function getFilteredLocations() {
+      const q = state.search.trim().toLowerCase();
+      return locations.filter(loc => {
+        if (!state.filters[loc.category]) return false;
+        if (q && !loc.name.toLowerCase().includes(q) && !loc.markerLabel.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderMarkers() {
+      const items = getFilteredLocations();
+      markersLayer.innerHTML = '';
+
+      items.forEach(loc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = loc.x + '%';
+        btn.style.top = loc.y + '%';
+        btn.className = 'pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border shadow-sm transition-transform active:scale-95 min-h-[36px] max-w-[210px]';
+
+        if (loc.tone === 'safe') {
+          btn.classList.add('bg-surface-container-lowest', 'border-secondary', 'text-primary-container');
+        } else if (loc.tone === 'danger') {
+          btn.classList.add('bg-error-container', 'border-error', 'text-on-error-container');
+        } else if (loc.tone === 'warning') {
+          btn.classList.add('bg-tertiary-fixed', 'border-on-tertiary-fixed-variant', 'text-on-tertiary-fixed');
+        } else {
+          btn.classList.add('bg-surface-container', 'border-outline', 'text-on-surface-variant');
+        }
+
+        if (state.selectedId === loc.id) {
+          btn.classList.add('ring-2', 'ring-primary-container', 'z-20');
+        }
+
+        const iconColor = loc.tone === 'safe' ? 'text-secondary' : loc.tone === 'danger' ? 'text-error' : loc.tone === 'warning' ? 'text-on-tertiary-fixed-variant' : 'text-on-surface-variant';
+        btn.innerHTML = `
+          <span class="material-symbols-outlined text-[16px] icon-filled shrink-0 ${iconColor}">${loc.icon}</span>
+          <span class="font-label-sm text-label-sm text-left leading-tight">${loc.markerLabel}</span>
+        `;
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectLocation(loc.id);
+        });
+
+        markersLayer.appendChild(btn);
+      });
+    }
+
+    // --- RENDER LIST VIEW ---
+    function renderList() {
+      const items = getFilteredLocations();
+      listItems.innerHTML = '';
+
+      if (items.length === 0) {
+        listItems.innerHTML = `
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 text-center">
+            <span class="material-symbols-outlined text-[32px] text-on-surface-variant mb-2">search_off</span>
+            <p class="font-body-md text-body-md text-on-surface-variant">No shelters or road updates match your search.</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(loc => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex items-center justify-between gap-3 hover:bg-surface-container-low active:scale-[0.99] transition-transform';
+
+        const badgeClass = loc.tone === 'safe'
+          ? 'bg-secondary/15 text-secondary'
+          : loc.tone === 'danger'
+          ? 'bg-error-container text-on-error-container'
+          : loc.tone === 'warning'
+          ? 'bg-tertiary-fixed text-on-tertiary-fixed'
+          : 'bg-surface-container text-on-surface-variant';
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] mt-0.5 ${loc.tone === 'danger' ? 'text-error' : loc.tone === 'warning' ? 'text-on-tertiary-fixed-variant' : 'text-secondary'}">${loc.icon}</span>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-headline-sm text-headline-sm text-primary-container">${loc.name}</span>
+                <span class="px-2 py-0.5 rounded font-label-sm text-label-sm ${badgeClass}">${loc.status}</span>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface">${loc.bedsText} · ${loc.distance}</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">${loc.updated}</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+        `;
+
+        card.addEventListener('click', () => {
+          setView('map');
+          selectLocation(loc.id);
+          centerOn(loc.x, loc.y);
+        });
+
+        listItems.appendChild(card);
+      });
+    }
+
+    // --- SELECT LOCATION & ROUTE ---
+    function selectLocation(id) {
+      const loc = locations.find(l => l.id === id);
+      if (!loc) return;
+      state.selectedId = id;
+      state.routeActive = false;
+      state.altRoute = false;
+      updateRouteVisuals();
+
+      document.getElementById('sheet-title').textContent = loc.name;
+      document.getElementById('sheet-status-badge').textContent = loc.status;
+      document.getElementById('sheet-beds').textContent = loc.bedsText;
+      document.getElementById('sheet-distance').textContent = loc.distance;
+      document.getElementById('sheet-updated').textContent = loc.updated;
+
+      shelterSheet.classList.remove('hidden');
+      routeDetails.classList.add('hidden');
+      renderMarkers();
+    }
+
+    function updateRouteVisuals() {
+      routePrimary.classList.toggle('hidden', !(state.routeActive && !state.altRoute));
+      routeAlternate.classList.toggle('hidden', !(state.routeActive && state.altRoute));
+
+      if (state.routeActive) {
+        routeDetails.classList.remove('hidden');
+        const summary = document.getElementById('route-summary');
+        const steps = document.getElementById('route-steps');
+        if (!state.altRoute) {
+          summary.textContent = '14 min · 1.8 km (Safe route)';
+          steps.innerHTML = `
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">turn_left</span><span>Head west on 4th Cross toward Bypass Ave (400 m)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">straight</span><span>Turn right onto Bypass Ave, stay on high ground (1.1 km)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">flag</span><span>Turn right onto North Main Rd to destination (300 m)</span></li>
+          `;
+        } else {
+          summary.textContent = '17 min · 2.2 km (Alternate safe route)';
+          steps.innerHTML = `
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">turn_right</span><span>Head east toward Station Rd Link (500 m)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">straight</span><span>Continue north past East Community Hall (1.3 km)</span></li>
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">flag</span><span>Turn left onto North Main Rd to destination (400 m)</span></li>
+          `;
+        }
+      }
+    }
+
+    // --- MAP PAN & ZOOM ---
+    function applyTransform() {
+      mapCanvas.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+    }
+
+    function centerOn(xPct, yPct) {
+      state.panX = (50 - xPct) * 3;
+      state.panY = (50 - yPct) * 3;
+      state.zoom = 1.15;
+      applyTransform();
+    }
+
+    let isDragging = false, startX = 0, startY = 0;
+    mapView.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('#shelter-sheet')) return;
+      isDragging = true;
+      startX = e.clientX - state.panX;
+      startY = e.clientY - state.panY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      state.panX = Math.max(-180, Math.min(180, e.clientX - startX));
+      state.panY = Math.max(-180, Math.min(180, e.clientY - startY));
+      applyTransform();
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      state.zoom = Math.min(1.8, +(state.zoom + 0.2).toFixed(2));
+      applyTransform();
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      state.zoom = Math.max(0.8, +(state.zoom - 0.2).toFixed(2));
+      applyTransform();
+    });
+    document.getElementById('recenter-btn').addEventListener('click', () => {
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      applyTransform();
+    });
+    document.getElementById('my-location-btn').addEventListener('click', () => {
+      setView('map');
+      centerOn(50, 62);
+    });
+
+    // --- CONTROLS & TOGGLES ---
+    function setView(view) {
+      state.view = view;
+      const isMap = view === 'map';
+      mapView.classList.toggle('hidden', !isMap);
+      listView.classList.toggle('hidden', isMap);
+
+      const mapBtn = document.getElementById('toggle-map');
+      const listBtn = document.getElementById('toggle-list');
+      mapBtn.className = isMap
+        ? 'min-h-[34px] px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md transition-colors'
+        : 'min-h-[34px] px-3 py-1 rounded text-on-surface-variant font-label-md text-label-md transition-colors';
+      listBtn.className = !isMap
+        ? 'min-h-[34px] px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md transition-colors'
+        : 'min-h-[34px] px-3 py-1 rounded text-on-surface-variant font-label-md text-label-md transition-colors';
+
+      if (!isMap) renderList();
+    }
+
+    document.getElementById('toggle-map').addEventListener('click', () => setView('map'));
+    document.getElementById('toggle-list').addEventListener('click', () => setView('list'));
+
+    document.getElementById('network-toggle').addEventListener('click', () => {
+      state.isOffline = !state.isOffline;
+      const label = document.getElementById('network-label');
+      const icon = document.getElementById('network-icon');
+      const bannerText = document.getElementById('banner-text');
+      const bannerIcon = document.getElementById('banner-icon');
+      const btn = document.getElementById('network-toggle');
+
+      if (state.isOffline) {
+        label.textContent = 'Offline';
+        icon.textContent = 'cloud_off';
+        btn.classList.replace('bg-secondary', 'bg-tertiary-container');
+        bannerIcon.textContent = 'offline_pin';
+        bannerText.textContent = 'Offline · Showing saved shelter information · Updated 10:35 AM';
+      } else {
+        label.textContent = 'Online';
+        icon.textContent = 'cloud_done';
+        btn.classList.replace('bg-tertiary-container', 'bg-secondary');
+        bannerIcon.textContent = 'info';
+        bannerText.textContent = 'Flood update · Updated 10:42 AM';
+      }
+    });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'kn' : 'en';
+      document.getElementById('header-title').textContent = state.lang === 'en' ? 'Emergency map' : 'ತುರ್ತು ನಕ್ಷೆ';
+      document.getElementById('my-location-label').textContent = state.lang === 'en' ? 'My location' : 'ನನ್ನ ಸ್ಥಳ';
+      document.getElementById('search-input').placeholder = state.lang === 'en' ? 'Search a place or shelter' : 'ಸ್ಥಳ ಅಥವಾ ಆಶ್ರಯ ಹುಡುಕಿ';
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.filter;
+        state.filters[key] = !state.filters[key];
+        chip.classList.toggle('opacity-45', !state.filters[key]);
+        renderMarkers();
+        if (state.view === 'list') renderList();
+      });
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearch = document.getElementById('clear-search');
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      clearSearch.classList.toggle('hidden', !state.search);
+      renderMarkers();
+      if (state.view === 'list') renderList();
+    });
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      clearSearch.classList.add('hidden');
+      renderMarkers();
+      if (state.view === 'list') renderList();
+    });
+
+    document.getElementById('close-sheet').addEventListener('click', () => {
+      shelterSheet.classList.add('hidden');
+      state.selectedId = null;
+      state.routeActive = false;
+      updateRouteVisuals();
+      renderMarkers();
+    });
+
+    document.getElementById('view-route-btn').addEventListener('click', () => {
+      state.routeActive = true;
+      state.altRoute = false;
+      updateRouteVisuals();
+    });
+
+    document.getElementById('alt-route-btn').addEventListener('click', () => {
+      state.altRoute = !state.altRoute;
+      updateRouteVisuals();
+    });
+
+    // Bottom nav demo interaction
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.nav === 'shelters') {
+          setView('list');
+        } else if (btn.dataset.nav === 'map') {
+          setView('map');
+        }
+      });
+    });
+
+    // Initial Render
+    renderMarkers();
+  </script>
+</body></html>

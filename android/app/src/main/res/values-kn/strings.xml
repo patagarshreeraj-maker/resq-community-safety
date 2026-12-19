@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResQ</string>
+    <string name="map_title">ResQ ತುರ್ತು ನಕ್ಷೆ</string>
+    <string name="demo_banner">DEMO DATA — ನೇರ ತುರ್ತು ಮಾಹಿತಿಯಲ್ಲ</string>
+    <string name="search_placeholder">ಸ್ಥಳ ಅಥವಾ ಆಶ್ರಯ ಹುಡುಕಿ</string>
+    <string name="my_location">ನನ್ನ ಸ್ಥಳ</string>
+</resources>

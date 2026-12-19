@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- App-private internal storage for resident hazard photos and short recorded video clips.
+         Media saved here stays private to the app and is never exposed publicly on the map. -->
+    <files-path
+        name="private_reports"
+        path="private_reports/" />
+</paths>

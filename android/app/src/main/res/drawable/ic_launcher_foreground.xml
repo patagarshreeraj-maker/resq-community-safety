@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- ResQ Shield inside Android adaptive icon 66dp safe zone -->
+    <path
+        android:fillColor="#006876"
+        android:pathData="M54,24 L76,33 L76,53 C76,67.5 66.5,79.5 54,84 C41.5,79.5 32,67.5 32,53 L32,33 Z" />
+    <!-- Medical / Emergency Relief Plus -->
+    <path
+        android:fillColor="#A1EFFF"
+        android:pathData="M50,41 L58,41 L58,49 L66,49 L66,57 L58,57 L58,65 L50,65 L50,57 L42,57 L42,49 L50,49 Z" />
+</vector>
